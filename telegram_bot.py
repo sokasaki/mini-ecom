@@ -10,7 +10,7 @@ class TelegramNotifier:
     async def send_order_notification(self, order_data):
         """Send order notification to Telegram"""
         if not self.bot_token or not self.chat_id:
-            print("Telegram credentials not configured")
+            print("❌ Telegram credentials not configured")
             return False
         
         try:
@@ -30,14 +30,19 @@ class TelegramNotifier:
             if not chat_id.startswith('@') and not chat_id.lstrip('-').isdigit():
                 chat_id = f"@{chat_id}"
             
+            print(f"📤 Sending message to Telegram chat: {chat_id}")
+            
             await bot.send_message(
                 chat_id=chat_id,
                 text=message,
                 parse_mode='Markdown'
             )
+            print("✅ Message sent successfully to Telegram!")
             return True
         except Exception as e:
-            print(f"Error sending Telegram notification: {e}")
+            print(f"❌ Error sending Telegram notification: {e}")
+            print(f"   Chat ID: {self.chat_id}")
+            print(f"   Bot Token: {self.bot_token[:20]}...")
             return False
     
     def send_order(self, order_data):
